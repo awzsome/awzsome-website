@@ -23,6 +23,7 @@
   }
   * { box-sizing:border-box; margin:0; padding:0; }
   html,body { height:100%; }
+  html { -webkit-font-smoothing:antialiased; }   /* same text rendering as the home page */
   body {
     font-family:var(--sys); color:var(--ink);
     background:radial-gradient(1100px 640px at 50% -8%, var(--cream-1), var(--cream-2) 72%);
@@ -30,9 +31,9 @@
   }
 
   /* ---- Site header banner (mirrors awzsome.com nav) ---- */
-  .nav { position:sticky; top:0; z-index:100; background:rgba(255,255,255,.92);
+  .nav { position:sticky; top:0; z-index:100; background:#fff;   /* white bar, same as the home page */
     -webkit-backdrop-filter:blur(20px); backdrop-filter:blur(20px);
-    border-bottom:1px solid var(--line); height:64px; display:flex; align-items:center;
+    border-bottom:1px solid #E7E5E4; height:64px; display:flex; align-items:center;
     padding:0 max(5vw,24px); gap:2rem; }
   .nav-logo { text-decoration:none; flex-shrink:0; display:flex; align-items:center; line-height:1; }
   #nav-logo-slot { display:flex; align-items:center; overflow:visible; }
