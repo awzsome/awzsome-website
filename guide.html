@@ -13,7 +13,7 @@
 
 <style>
   :root {
-    /* Awzsome brand — cream + coral */
+    /* Awzsome brand - cream + coral */
     --cream-1:#FFF7ED; --cream-2:#FAF6EF; --ink:#1C1917; --coral:#E85D35; --muted:#78716C; --line:#EFE6DA;
     /* iOS WhatsApp light theme */
     --nav:#f6f6f6; --nav-accent:#0a7d68;
@@ -61,7 +61,7 @@
 
   /* ---------- iPhone (true proportions, locked aspect ratio) ---------- */
   .iphone {
-    aspect-ratio:390 / 844;                 /* real iPhone ratio — never stretches wide */
+    aspect-ratio:390 / 844;                 /* real iPhone ratio - never stretches wide */
     height:min(806px, 82vh); width:auto;
     background:#0b0b0d; border-radius:54px; padding:12px; position:relative;
     box-shadow:0 26px 70px rgba(28,25,23,.28), inset 0 0 0 2px #23262e, inset 0 0 0 6px #000;
@@ -145,6 +145,23 @@
   @keyframes caret { 50%{opacity:0} }
   @media (prefers-reduced-motion: reduce){ .bubble,.wbtn,.locpill{animation:none} .chat{scroll-behavior:auto} .caret{animation:none} }
 </style>
+<script>
+/* Awzsome logo, same as the app: the orange smile icon + the Awzsome name. */
+function awzLockup(fontSize, inkColor){
+  var h = Math.round(fontSize * 1.3);
+  var wrap = document.createElement('span');
+  wrap.setAttribute('role','img'); wrap.setAttribute('aria-label','Awzsome');
+  wrap.style.cssText = 'display:inline-flex;align-items:center;gap:' + Math.round(fontSize*0.36) + 'px;line-height:1';
+  wrap.innerHTML =
+    '<svg width="'+h+'" height="'+h+'" viewBox="0 0 512 512" aria-hidden="true" style="display:block;flex-shrink:0">' +
+    '<rect width="512" height="512" rx="112.6" fill="#E85D35"/>' +
+    '<path d="M102.4 235.5 Q256.0 399.4 409.6 235.5" stroke="#fff" stroke-width="43.5" fill="none" stroke-linecap="round"/>' +
+    '<line x1="121.7" y1="182.6" x2="83.1" y2="288.4" stroke="#fff" stroke-width="43.5" stroke-linecap="round"/>' +
+    '<line x1="390.3" y1="182.6" x2="428.9" y2="288.4" stroke="#fff" stroke-width="43.5" stroke-linecap="round"/></svg>' +
+    '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:800;font-size:'+fontSize+'px;letter-spacing:-0.01em;color:'+inkColor+'">Awzsome</span>';
+  return wrap;
+}
+</script>
 </head>
 <body>
 <nav class="nav">
@@ -155,7 +172,7 @@
     <a href="https://awzsome.com/#vendors">For businesses</a>
     <a href="https://awzsome.com/guide.html">Guide</a>
   </div>
-  <a class="nav-cta" href="https://wa.me/15556561867?text=Hi">
+  <a class="nav-cta" href="https://wa.me/12093284206?text=Hi">
     <svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.53 0-3.03-.41-4.34-1.19l-.31-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.34c0-4.54 3.7-8.24 8.24-8.24s8.24 3.7 8.24 8.24-3.7 8.24-8.24 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43-.14 0-.31-.01-.48-.01-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
     Try free
   </a>
@@ -182,7 +199,7 @@
       <div class="endcard" id="endcard">
         <img class="appicon" id="endicon" alt="Awzsome" />
         <span id="endlogo"></span>
-        <div class="sub">Verified deals from local businesses — just message us on WhatsApp.</div>
+        <div class="sub">Verified deals from local businesses - just message us on WhatsApp.</div>
       </div>
       <div class="home"></div>
     </div>
@@ -201,7 +218,7 @@ document.getElementById('endicon').src = APPICON;
 (function(){ const l=document.createElement('link'); l.rel='icon'; l.type='image/png'; l.href=APPICON; document.head.appendChild(l); })();
 
 /* ---- Awzsome wordmark generator (ported verbatim from awzsome_logo_preview_6) ---- */
-/* Primary — cream: ink #1C1917, smile #E85D35 */
+/* Primary - cream: ink #1C1917, smile #E85D35 */
 const NS='http://www.w3.org/2000/svg';
 const _mc=document.createElement('canvas'); const ctx=_mc.getContext('2d');
 function makeLogo(fontSize, inkColor, smileColor){
@@ -246,9 +263,9 @@ function makeLogo(fontSize, inkColor, smileColor){
 }
 function renderLogos(){
   const slot=document.getElementById('nav-logo-slot'); slot.innerHTML='';
-  slot.appendChild(makeLogo(28,'#1C1917','#E85D35'));          // header — same as awzsome.com
+  slot.appendChild(awzLockup(28,'#1C1917','#E85D35'));          // header - same as awzsome.com
   const end=document.getElementById('endlogo'); end.innerHTML='';
-  end.appendChild(makeLogo(34,'#1C1917','#E85D35'));           // end card
+  var w=awzLockup(34,'#1C1917'); w.removeChild(w.firstChild); end.appendChild(w);   // end card: the app icon is already above it
 }
 if (document.fonts && document.fonts.ready) {
   document.fonts.ready.then(renderLogos);
@@ -272,25 +289,23 @@ if (document.fonts && document.fonts.ready) {
   const pizzaCard=
 `🍕 Below are the pizza deals in Manteca, CA:
 
-1. Tony's Pizzeria — 312 Daniels St, Manteca, CA
+1. Tony's Pizzeria - 312 Daniels St, Manteca, CA
 Large take-and-bake pizza for $12
 (209) 555-0142 · Ends Aug 8
 
 Tap below to claim a deal, or reply with its number (e.g. 1).
 Reply MORE for other deals nearby.
-Please mention Awzsome when you visit. Offers can change — do check first.`;
+Please mention Awzsome when you visit. Offers can change - do check first.`;
 
   const reserveSummary=
 `Please check:
 
-Tony's Pizzeria — 312 Daniels St, Manteca, CA
+Tony's Pizzeria - 312 Daniels St, Manteca, CA
 Large take-and-bake pizza for $12
 
 Name: John
-How many: 2
-When: today 6pm
 
-You pay at the store — Awzsome doesn't take payment.
+You pay at the store - Awzsome doesn't take payment.
 
 Shall I send this to the business? Reply YES to confirm, or NO to cancel.`;
 
@@ -299,16 +314,16 @@ Shall I send this to the business? Reply YES to confirm, or NO to cancel.`;
 
 Tony's Pizzeria
 Large take-and-bake pizza for $12
-Name: John · 2 · today 6pm
-Code: AWZM-TONY-8F3K
+Name: John
+Coupon: AWZM-TONY-8F3K
 
 Pay at the store. Please mention Awzsome when you arrive.
-The business has been notified — it's worth calling ahead too if you're on a tight schedule.`;
+The business has been notified - it's worth calling ahead too if you're on a tight schedule.`;
 
   const salonCard=
 `💇 Below are the salon deals in Manteca, CA:
 
-1. Riverbank Hair Studio — 88 Yosemite Ave, Manteca, CA
+1. Riverbank Hair Studio - 88 Yosemite Ave, Manteca, CA
 25% off a wash, cut & style for new clients
 (209) 555-0119 · Ends Aug 8
 
@@ -316,7 +331,7 @@ Tap below to claim a deal, or reply with its number (e.g. 1).
 Reply MORE for other deals nearby.`;
 
   const helpText=
-`Awzsome — verified deals from local businesses, on WhatsApp.
+`Awzsome - verified deals from local businesses, on WhatsApp.
 
 Just tell me what you're after:
 "pizza deals" · "salon offers" · "coffee near me"
@@ -328,26 +343,26 @@ When I show deals you can:
 • Reply SHARE to send a deal to friends
 
 Commands:
-§MORE — see more deals
-§SHARE — get a forwardable list of the last deals
-§MY CITY — switch back to your home city
-§DATA — see what we store about you
-§DELETE — erase your data
-§STOP — unsubscribe and erase everything
-§PRIVACY — privacy policy
-§TERMS — terms of service
-§HELP — show this message
+§MORE - see more deals
+§SHARE - get a forwardable list of the last deals
+§MY CITY - switch back to your home city
+§DATA - see what we store about you
+§DELETE - erase your data
+§STOP - unsubscribe and erase everything
+§PRIVACY - privacy policy
+§TERMS - terms of service
+§HELP - show this message
 
 📺 Watch how Awzsome works:
 awzsome.com/guide`;
 
   // ── vendor side ──
   const vendorIntro=
-`Happy to list your deal — it is free.
+`Happy to list your deal - it is free.
 
-First, please message from the number on your Google Business listing — that is how we confirm the deal is really from your business.
+First, please message from the number on your Google Business listing - that is how we confirm the deal is really from your business.
 
-Now send your offer in one line, with the price — for example: Large take-and-bake pizza $12 (was $18).`;
+Now send your offer in one line, with the price - for example: Large take-and-bake pizza $12 (was $18).`;
 
   const confirmCard=
 `Please check your deal:
@@ -360,7 +375,7 @@ Phone: (209) 555-0142
 Offer: Large take-and-bake pizza for $12
   Price: $12 (was $18)
   Runs until: 8 August 2026
-  Code: AWZM-TONY-8F3K
+  Coupon: AWZM-TONY-8F3K
 
 This deal comes off automatically after its end date. Approving confirms you accept that.
 
@@ -369,7 +384,7 @@ Listing in Manteca is free.`;
   const submittedMsg=
 `Thanks. Your deal is with us for review. We will message you once it is live, usually within an hour.
 
-Code: AWZM-TONY-8F3K
+Coupon: AWZM-TONY-8F3K
 
 Customers show this at your counter. Just apply the discount.`;
 
@@ -378,9 +393,7 @@ Customers show this at your counter. Just apply the discount.`;
 
 Large take-and-bake pizza for $12
 Name: John
-How many: 2
-When: today 6pm
-Code: AWZM-TONY-8F3K
+Coupon: AWZM-TONY-8F3K
 
 Customer pays you directly at the store.`;
 
@@ -392,7 +405,7 @@ Customer pays you directly at the store.`;
   function helpBubble(text){ const row=document.createElement('div'); row.className='row in';
     const b=document.createElement('div'); b.className='bubble';
     text.split('\n').forEach(ln=>{ const span=document.createElement('span');
-      if(ln.startsWith('§')){ span.className='cmd'; const t=ln.slice(1); const d=t.indexOf('—'); span.innerHTML='<b>'+t.slice(0,d).trim()+'</b> '+t.slice(d); }
+      if(ln.startsWith('§')){ span.className='cmd'; const t=ln.slice(1); const d=t.indexOf('-'); span.innerHTML='<b>'+t.slice(0,d).trim()+'</b> '+t.slice(d); }
       else span.textContent=ln; b.appendChild(span); b.appendChild(document.createTextNode('\n')); });
     const meta=document.createElement('span'); meta.className='meta'; meta.textContent=now(); b.appendChild(meta);
     row.appendChild(b); chat.appendChild(row); scroll(); return b; }
@@ -432,28 +445,26 @@ Customer pays you directly at the store.`;
     setCaption('Just message <span class="accent">Awzsome</span> to get started');
     await typeInto('Hi'); bubble('out','Hi'); await sleep(600);
     await typingDots(1200);
-    bubble('in', "👋 Welcome to Awzsome — verified deals from businesses near you.\nShare your location so I can show what's live in your city."); await sleep(1700);
+    bubble('in', "👋 Welcome to Awzsome - verified deals from businesses near you.\nShare your location so I can show what's live in your city."); await sleep(1700);
 
     setCaption('Share your location once'); locationPill(); await sleep(1000);
     await typingDots(1000); bubble('in','Got your location! What can I help you find today?'); await sleep(1500);
 
-    setCaption('Type what you want — like <span class="accent">"pizza deals"</span>');
+    setCaption('Type what you want - like <span class="accent">"pizza deals"</span>');
     await turn('pizza deals', pizzaCard, { think:1300, caption:'Real deals from real local businesses', buttons:['Claim a deal'], hold:2800 });
 
     setCaption('Tap <span class="accent">Claim</span> for a code to show at the counter');
     chat.querySelectorAll('.wbtn')[0].classList.add('tapped'); await sleep(800);
-    await turn('Claim a deal', "Here's your code 🎟️\n\nAWZM-TONY-8F3K\n\nShow it at the counter at Tony's Pizzeria — mention Awzsome!", { think:1100, buttons:['Reserve it so they expect you'], hold:2600 });
+    await turn('Claim a deal', "Here's your coupon 🎟️\n\nAWZM-TONY-8F3K\n\nShow it at the counter at Tony's Pizzeria - mention Awzsome!", { think:1100, buttons:['Reserve it so they expect you'], hold:2600 });
 
     setCaption('Or <span class="accent">Reserve</span> it so the business expects you');
     chat.querySelectorAll('.wbtn')[1].classList.add('tapped'); await sleep(800);
     await turn('Reserve it', "Let's reserve this for you.\n\nLarge take-and-bake pizza for $12\n\nWhat name should I put it under?", { think:1000, hold:1500 });
-    await turn('John', 'Thanks John. How many would you like to reserve?', { think:900, hold:1400 });
-    await turn('2', 'When will you come in? (e.g. "today 7pm", "tomorrow lunch")', { think:900, hold:1400 });
-    await turn('today 6pm', reserveSummary, { think:1100, hold:2600 });
-    setCaption('Confirm — and you\u2019re booked');
+    await turn('John', reserveSummary, { think:1100, hold:2600 });
+    setCaption('Confirm - and you\u2019re booked');
     await turn('YES', reserved, { think:1200, hold:3000 });
 
-    setCaption('Works for services too — <span class="accent">"salon offers"</span>');
+    setCaption('Works for services too - <span class="accent">"salon offers"</span>');
     await turn('salon offers', salonCard, { think:1200, buttons:['Claim a deal'], hold:2600 });
 
     setCaption('Type <span class="accent">HELP</span> to see everything you can do');
@@ -478,20 +489,20 @@ Customer pays you directly at the store.`;
     setCaption('One reply: use your <span class="accent">Google Business</span> number, then send the offer');
     await typingDots(1300); bubble('in', vendorIntro); await sleep(4600);
 
-    await typeInto("Tony's Pizzeria — large take-and-bake pizza $12, was $18");
-    bubble('out', "Tony's Pizzeria — large take-and-bake pizza $12, was $18"); await sleep(600);
+    await typeInto("Tony's Pizzeria - large take-and-bake pizza $12, was $18");
+    bubble('out', "Tony's Pizzeria - large take-and-bake pizza $12, was $18"); await sleep(600);
 
     setCaption('Awzsome reads your offer back to check');
     await typingDots(1400); bubble('in', confirmCard); buttons(['Approve','Reject']); await sleep(4400);
 
-    setCaption('A 2-week window is set automatically — you never enter dates'); await sleep(2600);
+    setCaption('A 2-week window is set automatically - you never enter dates'); await sleep(2600);
 
     setCaption('Tap <span class="accent">Approve</span> to submit');
     chat.querySelectorAll('.wbtn')[0].classList.add('tapped'); await sleep(900);
     bubble('out','Approve'); await sleep(500);
     await typingDots(1300); bubble('in', submittedMsg); await sleep(4400);
 
-    setCaption('A quick review — then it\u2019s live within the hour'); await sleep(2600);
+    setCaption('A quick review - then it\u2019s live within the hour'); await sleep(2600);
 
     setCaption('When a customer reserves, you\u2019re notified');
     await typingDots(1300); bubble('in', reserveNote); await sleep(3800);

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Awzsome: discover the best local deals near you, instantly on WhatsApp. No app download required.">
-<title>Awzsome | Local Deals on WhatsApp</title>
+<title>Awzsome | Your City's Best Deals on WhatsApp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -74,7 +74,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-
 .m.b{background:#fff;align-self:flex-start;border-radius:0 8px 8px 8px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .m.b strong{font-size:.7125rem;font-weight:700;color:#C4421C;display:block;margin-bottom:.1rem}
 .t{font-size:.57rem;color:rgba(0,0,0,.36);float:right;margin-left:.5rem}
-/* messages start hidden — revealed by JS for interactive playback */
+/* messages start hidden - revealed by JS for interactive playback */
 .chat .m{opacity:0;transform:translateY(8px);transition:opacity .25s ease,transform .25s ease}
 .chat .m.show{opacity:1;transform:none}
 /* typing indicator bubble */
@@ -163,7 +163,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-
   box-shadow:0 16px 48px rgba(0,92,230,.1);
   border-color:rgba(0,92,230,.25);
 }
-/* Icon — big, colored, prominent */
+/* Icon - big, colored, prominent */
 .ben-icon{
   width:72px;height:72px;
   border-radius:20px;
@@ -300,6 +300,23 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
 </style>
 <canvas id="logo-m" style="display:none;position:absolute;top:-9999px"></canvas>
 <meta name="facebook-domain-verification" content="0p1nyxmgjjrekfwep50lr4x0i9ckcz" />
+<script>
+/* Awzsome logo, same as the app: the orange smile icon + the Awzsome name. */
+function awzLockup(fontSize, inkColor){
+  var h = Math.round(fontSize * 1.3);
+  var wrap = document.createElement('span');
+  wrap.setAttribute('role','img'); wrap.setAttribute('aria-label','Awzsome');
+  wrap.style.cssText = 'display:inline-flex;align-items:center;gap:' + Math.round(fontSize*0.36) + 'px;line-height:1';
+  wrap.innerHTML =
+    '<svg width="'+h+'" height="'+h+'" viewBox="0 0 512 512" aria-hidden="true" style="display:block;flex-shrink:0">' +
+    '<rect width="512" height="512" rx="112.6" fill="#E85D35"/>' +
+    '<path d="M102.4 235.5 Q256.0 399.4 409.6 235.5" stroke="#fff" stroke-width="43.5" fill="none" stroke-linecap="round"/>' +
+    '<line x1="121.7" y1="182.6" x2="83.1" y2="288.4" stroke="#fff" stroke-width="43.5" stroke-linecap="round"/>' +
+    '<line x1="390.3" y1="182.6" x2="428.9" y2="288.4" stroke="#fff" stroke-width="43.5" stroke-linecap="round"/></svg>' +
+    '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:800;font-size:'+fontSize+'px;letter-spacing:-0.01em;color:'+inkColor+'">Awzsome</span>';
+  return wrap;
+}
+</script>
 </head>
 <body>
 
@@ -354,13 +371,13 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
               <div class="m u">Pizza deals near me 🍕<span class="t">2:14</span></div>
               <div class="m b"><strong>Awzsome</strong>Tony's Pizza (0.4 mi)<br>Large pepperoni $12.99<br>This weekend only! 🎉<span class="t">2:14</span></div>
               <div class="m u">Best plumber near me?<span class="t">2:16</span></div>
-              <div class="m b"><strong>Awzsome</strong>Manteca Plumbing Co<br>⭐ 4.8 · 1.2 miles · Open now<br>(209) 823-4455<span class="t">2:16</span></div>
+              <div class="m b"><strong>Awzsome</strong>Manteca Plumbing Co<br>$40 off any drain cleaning · 1.2 miles<br>(209) 823-4455<span class="t">2:16</span></div>
               <div class="m u">Hair salon deals?<span class="t">2:19</span></div>
               <div class="m b"><strong>Awzsome</strong>Glamour Cuts: 20% off ✂️<br>456 Yosemite Ave, Manteca<br>Valid all this week<span class="t">2:19</span></div>
               <div class="typing" id="hero-typing"><span></span><span></span><span></span></div>
             </div>
             <div class="inp-bar">
-              <div class="inp-f" id="hero-input">Ask anything local...</div>
+              <div class="inp-f" id="hero-input">Find a deal… pizza, haircut, oil change</div>
               <div class="send"><svg width="13" height="13" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></div>
             </div>
           </div>
@@ -389,7 +406,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
     <div class="sc r d1">
       <div class="sn">2</div>
       <h3 class="st">Ask in plain English</h3>
-      <p class="sd">Say anything, like "pizza deals near me", "best dentist", "cheapest gas", "plumber this weekend". Awzsome understands natural language.</p>
+      <p class="sd">Say anything, like "pizza deals near me", "best dentist", "oil change deals", "plumber this weekend". Awzsome understands natural language.</p>
     </div>
     <div class="sc r d2">
       <div class="sn">3</div>
@@ -409,7 +426,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
   <p class="sub r">Google finds you a million results. Awzsome finds you the one deal down the street.</p>
   <div class="ben-grid">
 
-    <!-- Featured card — full width -->
+    <!-- Featured card - full width -->
     <div class="ben-feat r">
       <div style="position:relative;z-index:1">
         <div class="ben-feat-icon">
@@ -417,7 +434,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         </div>
         <h3 class="ben-title">No app. No signup.<br>Just WhatsApp.</h3>
-        <p class="ben-text">3.3 billion people already use WhatsApp every day. Awzsome lives where you already are, with a 98% message open rate and zero friction to get started.</p>
+        <p class="ben-text">Just say &ldquo;Hi&rdquo; on WhatsApp, the app you already open every day. Ask for pizza, a haircut or an oil change, and see real deals from shops near you, with a coupon ready to show at the counter.</p>
         <div class="ben-tags">
           <span class="ben-tag">Zero downloads</span>
           <span class="ben-tag">Zero signups</span>
@@ -428,12 +445,12 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       <div style="position:relative;z-index:1">
         <div style="display:flex;flex-direction:column;gap:1.25rem">
           <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:1.25rem 1.5rem">
-            <div style="font-size:2.5rem;font-weight:800;color:#fff;line-height:1">98%</div>
-            <div style="font-size:.9rem;color:rgba(255,255,255,.7);margin-top:.25rem">WhatsApp open rate vs 20% email</div>
+            <div style="font-size:2.5rem;font-weight:800;color:#fff;line-height:1">1 message</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,.7);margin-top:.25rem">is all it takes to see deals near you</div>
           </div>
           <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:1.25rem 1.5rem">
-            <div style="font-size:2.5rem;font-weight:800;color:#fff;line-height:1">3.3B</div>
-            <div style="font-size:.9rem;color:rgba(255,255,255,.7);margin-top:.25rem">People already on WhatsApp</div>
+            <div style="font-size:2.5rem;font-weight:800;color:#fff;line-height:1">$0</div>
+            <div style="font-size:.9rem;color:rgba(255,255,255,.7);margin-top:.25rem">Always free for shoppers. No catch, no card.</div>
           </div>
           <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:1.25rem 1.5rem">
             <div style="font-size:2.5rem;font-weight:800;color:#fff;line-height:1">0</div>
@@ -443,7 +460,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       </div>
     </div>
 
-    <!-- Card 2 — verified deals -->
+    <!-- Card 2 - verified deals -->
     <div class="ben-card c-green r">
       <div class="ben-icon green">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
@@ -456,7 +473,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       </div>
     </div>
 
-    <!-- Card 3 — GPS -->
+    <!-- Card 3 - GPS -->
     <div class="ben-card c-orange r">
       <div class="ben-icon orange">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="9"/></svg>
@@ -469,7 +486,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       </div>
     </div>
 
-    <!-- Card 4 — remembers -->
+    <!-- Card 4 - remembers -->
     <div class="ben-card c-purple r">
       <div class="ben-icon purple">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4 4 4 0 0 1-4 4 4 4 0 0 1-4-4 4 4 0 0 1 4-4m0 10c4.42 0 8 1.79 8 4v2H4v-2c0-2.21 3.58-4 8-4z"/></svg>
@@ -482,16 +499,16 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       </div>
     </div>
 
-    <!-- Card 5 — Always on WhatsApp -->
+    <!-- Card 5 - Snap Bill -->
     <div class="ben-card c-pink r">
       <div class="ben-icon pink">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
       </div>
-      <h3 class="ben-title">Deals worth knowing</h3>
-      <p class="ben-text">New offers from Manteca businesses land in the same place you already chat. Ask any time: nothing to check, nothing to install.</p>
+      <h3 class="ben-title">Snap a bill, save next time</h3>
+      <p class="ben-text">Send a photo of any local receipt. Awzsome lists what you bought and finds deals on the same things nearby. The photo itself is never kept.</p>
       <div class="ben-stat">
-        <span class="ben-stat-n" style="color:#E11D48">51</span>
-        <span class="ben-stat-l">deal categories on WhatsApp</span>
+        <span class="ben-stat-n" style="color:#E11D48">1</span>
+        <span class="ben-stat-l">photo to find savings on what you already buy</span>
       </div>
     </div>
 
@@ -506,7 +523,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
     <div>
       <p class="lbl r">For business owners</p>
       <h2 class="ttl r">List your deal in<br>two minutes</h2>
-      <p class="sub r">No website. No portal. No technical knowledge required. Just send a WhatsApp message, or even a quick voice note.</p>
+      <p class="sub r">No website. No portal. No technical knowledge required. Just send a WhatsApp message, or even a quick voice note. Send MENU or STORE PHOTOS any time to add your menu and photos to your listing.</p>
       <div class="vs r">
         <div class="vstep">
           <div class="vn">1</div>
@@ -644,7 +661,7 @@ document.querySelectorAll('.r').forEach(el => obs.observe(el));
       const apexY  = 0;
       const baseY  = cap;
 
-      // Legs — narrower spread (72% of full A width)
+      // Legs - narrower spread (72% of full A width)
       const lBotX  = apexX + (aLeft  - apexX) * 0.72;
       const rBotX  = apexX + (aRight - apexX) * 0.72;
 
@@ -681,7 +698,7 @@ document.querySelectorAll('.r').forEach(el => obs.observe(el));
       s.setAttribute('width',totalW); s.setAttribute('height',totalH);
       s.setAttribute('viewBox','0 0 '+totalW+' '+totalH);
 
-      // wzsome text — A transparent, font handles kerning
+      // wzsome text - A transparent, font handles kerning
       const txt = document.createElementNS(NS,'text');
       txt.setAttribute('x',ox.toFixed(1)); txt.setAttribute('y',bl.toFixed(1));
       txt.setAttribute('font-size',fontSize); txt.setAttribute('font-weight','800');
@@ -708,7 +725,7 @@ document.querySelectorAll('.r').forEach(el => obs.observe(el));
         l.setAttribute('stroke-linecap','round'); s.appendChild(l);
       }
 
-      // A legs — thick rounded strokes
+      // A legs - thick rounded strokes
       line(AX,AY,LBX,BY,inkColor,sw);
       line(AX,AY,RBX,BY,inkColor,sw);
 
@@ -735,13 +752,13 @@ document.querySelectorAll('.r').forEach(el => obs.observe(el));
       return s;
     }
 
-    // Nav logo — dark ink, coral smile
+    // Nav logo - dark ink, coral smile
     var navSlot = document.getElementById('nav-logo-slot');
-    if(navSlot){ navSlot.appendChild(makeLogo(28,'#1C1917','#E85D35')); }
+    if(navSlot){ navSlot.appendChild(awzLockup(28,'#1C1917','#E85D35')); }
 
-    // Footer logo — warm white, coral smile
+    // Footer logo - warm white, coral smile
     var footSlot = document.getElementById('footer-logo-slot');
-    if(footSlot){ footSlot.appendChild(makeLogo(28,'#FAFAF9','#E85D35')); }
+    if(footSlot){ footSlot.appendChild(awzLockup(28,'#FAFAF9','#E85D35')); }
   });
 })();
 </script>
@@ -813,7 +830,7 @@ document.querySelectorAll('.r').forEach(el => obs.observe(el));
     0: 'Pizza deals near me 🍕',
     2: 'Best plumber near me?',
     4: 'Hair salon deals?'
-  }, 'Ask anything local...');
+  }, 'Find a deal… pizza, haircut, oil change');
 
   // Vendor / business owner chat
   animateChat('vendor-chat','vendor-typing','vendor-input', {

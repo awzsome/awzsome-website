@@ -158,7 +158,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-
   box-shadow:0 16px 48px rgba(0,92,230,.1);
   border-color:rgba(0,92,230,.25);
 }
-/* Icon — big, colored, prominent */
+/* Icon - big, colored, prominent */
 .ben-icon{
   width:72px;height:72px;
   border-radius:20px;
@@ -414,6 +414,23 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
 }
 
 </style>
+<script>
+/* Awzsome logo, same as the app: the orange smile icon + the Awzsome name. */
+function awzLockup(fontSize, inkColor){
+  var h = Math.round(fontSize * 1.3);
+  var wrap = document.createElement('span');
+  wrap.setAttribute('role','img'); wrap.setAttribute('aria-label','Awzsome');
+  wrap.style.cssText = 'display:inline-flex;align-items:center;gap:' + Math.round(fontSize*0.36) + 'px;line-height:1';
+  wrap.innerHTML =
+    '<svg width="'+h+'" height="'+h+'" viewBox="0 0 512 512" aria-hidden="true" style="display:block;flex-shrink:0">' +
+    '<rect width="512" height="512" rx="112.6" fill="#E85D35"/>' +
+    '<path d="M102.4 235.5 Q256.0 399.4 409.6 235.5" stroke="#fff" stroke-width="43.5" fill="none" stroke-linecap="round"/>' +
+    '<line x1="121.7" y1="182.6" x2="83.1" y2="288.4" stroke="#fff" stroke-width="43.5" stroke-linecap="round"/>' +
+    '<line x1="390.3" y1="182.6" x2="428.9" y2="288.4" stroke="#fff" stroke-width="43.5" stroke-linecap="round"/></svg>' +
+    '<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:800;font-size:'+fontSize+'px;letter-spacing:-0.01em;color:'+inkColor+'">Awzsome</span>';
+  return wrap;
+}
+</script>
 </head>
 <body>
 
@@ -437,7 +454,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
 <div class="content-hero">
   <span class="lbl">Legal</span>
   <h1>Terms of Service</h1>
-  <p class="meta">Effective July 16, 2026 &nbsp;·&nbsp; Last updated October 6, 2026</p>
+  <p class="meta">Effective July 16, 2026 &nbsp;·&nbsp; Last updated December 8, 2026</p>
 </div>
 
 <div class="content-wrap">
@@ -475,6 +492,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
     <li><strong>Published offers</strong>: offers a business has advertised publicly, for example in a printed mailer or flyer, which we may list to help you find them. These were not sent to us by the business, the business may not know about Awzsome, and the offer may have changed or ended.</li>
   </ul>
   <p>We do not warrant that any deal or information is accurate, current, complete or available. Prices change, offers end, businesses close, and staff may be unaware of an offer. Always confirm with the business before you rely on anything you see on Awzsome. Listing a business or a deal is not an endorsement of it.</p>
+  <p><strong>Snap Bill.</strong> When you send a photo of a bill, our software reads it to list what you bought and suggest deals. It can misread a photo, so check anything that matters against your receipt. Spending totals and summaries are estimates for your own interest. They are not financial, tax or accounting records. Store menus and prices shown on Awzsome come from the business and may change; confirm with the business before you order.</p>
 
   <h2>5. Cost and Featured listings</h2>
   <p>Awzsome is free for consumers. There is no subscription, no charge and no payment information required. Your mobile carrier&rsquo;s standard data charges may apply.</p>
@@ -491,9 +509,10 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
     <li>you have the right to use any business name, trade mark, image or content you send us, and it infringes nobody&rsquo;s rights</li>
     <li>you will tell your own staff about any deal you submit</li>
     <li>you will tell us promptly if an offer changes or can no longer be honoured, and you will reply REVOKE to withdraw it</li>
+    <li>any store photos you send show your own business, its products or its team, and you have the right to share them; any menu you publish is your current menu and prices, and you will update it (send MENU again) or remove it (REMOVE MENU) when it changes. We may decline or remove any photo or menu</li>
   </ul>
   <p><strong>Deals we do not accept.</strong> You must not submit offers for alcohol, cannabis, tobacco or vaping products, firearms or weapons, adult or sexual content, gambling, prescription or controlled drugs, loans or credit, investments, cryptocurrency, or any guarantee of financial, medical or legal results, or any offer that is unlawful where it is made.</p>
-  <p><strong>How long a deal runs.</strong> A published deal runs for two weeks unless you withdraw it earlier. Coupons customers claimed while it was live remain valid for a further seven days, and you agree to honour them during that time.</p>
+  <p><strong>How long a deal runs.</strong> A published deal runs until the end date you give us when you submit it (up to 90 days), unless you withdraw it earlier. Coupons customers claimed while it was live remain valid for a further seven days, and you agree to honour them during that time.</p>
   <p><strong>Messages to you.</strong> You agree that we may send you WhatsApp messages about your listings, including approvals, customer claims and reservation requests. A reservation request tells you the customer&rsquo;s name and the deal; we never give you a customer&rsquo;s phone number.</p>
   <p><strong>Our discretion.</strong> We may reject, edit for clarity or length, suspend or remove any submission or listing, at any time, without notice or explanation. You are solely responsible for every deal you submit and for honouring it.</p>
 
@@ -652,7 +671,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       const apexY  = 0;
       const baseY  = cap;
 
-      // Legs — narrower spread (72% of full A width)
+      // Legs - narrower spread (72% of full A width)
       const lBotX  = apexX + (aLeft  - apexX) * 0.72;
       const rBotX  = apexX + (aRight - apexX) * 0.72;
 
@@ -689,7 +708,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       s.setAttribute('width',totalW); s.setAttribute('height',totalH);
       s.setAttribute('viewBox','0 0 '+totalW+' '+totalH);
 
-      // wzsome text — A transparent, font handles kerning
+      // wzsome text - A transparent, font handles kerning
       const txt = document.createElementNS(NS,'text');
       txt.setAttribute('x',ox.toFixed(1)); txt.setAttribute('y',bl.toFixed(1));
       txt.setAttribute('font-size',fontSize); txt.setAttribute('font-weight','800');
@@ -716,7 +735,7 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
         l.setAttribute('stroke-linecap','round'); s.appendChild(l);
       }
 
-      // A legs — thick rounded strokes
+      // A legs - thick rounded strokes
       line(AX,AY,LBX,BY,inkColor,sw);
       line(AX,AY,RBX,BY,inkColor,sw);
 
@@ -743,13 +762,13 @@ footer{padding:64px max(5vw,24px) 40px;background:#1C0F0A}
       return s;
     }
 
-    // Nav logo — dark ink, coral smile
+    // Nav logo - dark ink, coral smile
     var navSlot = document.getElementById('nav-logo-slot');
-    if(navSlot){ navSlot.appendChild(makeLogo(28,'#1C1917','#E85D35')); }
+    if(navSlot){ navSlot.appendChild(awzLockup(28,'#1C1917','#E85D35')); }
 
-    // Footer logo — warm white, coral smile
+    // Footer logo - warm white, coral smile
     var footSlot = document.getElementById('footer-logo-slot');
-    if(footSlot){ footSlot.appendChild(makeLogo(28,'#FAFAF9','#E85D35')); }
+    if(footSlot){ footSlot.appendChild(awzLockup(28,'#FAFAF9','#E85D35')); }
   });
 })();
 </script>
