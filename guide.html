@@ -14,7 +14,7 @@
 <style>
   :root {
     /* Awzsome brand - cream + coral */
-    --cream-1:#FFF7ED; --cream-2:#FAF6EF; --ink:#1C1917; --coral:#E85D35; --muted:#78716C; --line:#EFE6DA;
+    --cream-1:#FFF7ED; --cream-2:#FAF6EF; --ink:#1C1917; --ink2:#44403C; --coral:#E85D35; --muted:#78716C; --line:#EFE6DA;
     /* iOS WhatsApp light theme */
     --nav:#f6f6f6; --nav-accent:#0a7d68;
     --wa-chat:#e6ddd4; --wa-in:#ffffff; --wa-out:#dcf8c6; --wa-ink:#111b21; --wa-sub:#8a9aa3; --wa-tick:#34b7f1;
@@ -36,7 +36,7 @@
     padding:0 max(5vw,24px); gap:2rem; }
   .nav-logo { text-decoration:none; flex-shrink:0; display:flex; align-items:center; line-height:1; }
   #nav-logo-slot { display:flex; align-items:center; overflow:visible; }
-  #nav-logo-slot svg { height:28px; width:auto; display:block; }
+  #nav-logo-slot svg { display:block; }   /* the logo sets its own size, same as every other page */
   .nav-links { display:flex; align-items:center; gap:1.75rem; }
   .nav-links a { font-size:1rem; font-weight:500; color:var(--ink2); text-decoration:none; transition:color .15s; white-space:nowrap; }
   .nav-links a:hover { color:var(--coral); }
